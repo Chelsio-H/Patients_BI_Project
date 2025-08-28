@@ -1,0 +1,34 @@
+table Mapping_Specialty
+	lineageTag: b2b5e994-49dd-4987-a7ec-d502715a6273
+
+	column Specialty
+		dataType: string
+		lineageTag: 2b71bab0-ab61-4662-867f-95d1be522247
+		summarizeBy: none
+		sourceColumn: Specialty
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Specialty Group'
+		dataType: string
+		lineageTag: acf4b666-c360-4a63-a247-8a710b1c2332
+		summarizeBy: none
+		sourceColumn: Specialty Group
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Mapping_Specialty = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Chelsio Mavale\OneDrive\Desktop\Data Analyst\Patients\Data\Mapping_Specialty.csv"),[Delimiter=",", Columns=2, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}, {"Column2", type text}}),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Changed Type", [PromoteAllScalars=true]),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Promoted Headers",{{"Specialty", type text}, {"Specialty Group", type text}})
+				in
+				    #"Changed Type1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

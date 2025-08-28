@@ -1,0 +1,135 @@
+table Inpatient
+	isHidden
+	lineageTag: 73a8eef3-2450-4c9a-9f3f-186d1701be4c
+
+	column 'Source.Name'
+		dataType: string
+		isHidden
+		lineageTag: 7ecdcc30-1082-4547-a32a-a86dac8574c8
+		summarizeBy: none
+		sourceColumn: Source.Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Archive_Date
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: 10c75c3a-8e87-4204-bcd6-0fc6d4ef2c04
+		summarizeBy: none
+		sourceColumn: Archive_Date
+
+		variation Variation
+			isDefault
+			relationship: 05f20798-c74b-45b7-8097-6964dc7e0596
+			defaultHierarchy: LocalDateTable_088d3d0c-afce-4589-ab53-18d482ada578.'Date Hierarchy'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Specialty_HIPE
+		dataType: string
+		isHidden
+		lineageTag: 54490b47-00cc-4d87-8369-2b04fe7b3e0d
+		summarizeBy: none
+		sourceColumn: Specialty_HIPE
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Specialty_Name
+		dataType: string
+		isHidden
+		lineageTag: 704ea5cd-6950-4548-8278-f63b5188a345
+		summarizeBy: none
+		sourceColumn: Specialty_Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Case_Type
+		dataType: string
+		isHidden
+		lineageTag: 313e72d4-828d-4303-8303-5395c88a1400
+		summarizeBy: none
+		sourceColumn: Case_Type
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Adult_Child
+		dataType: string
+		isHidden
+		lineageTag: 3a6917a3-fbe0-4af2-80da-4724b563e9c2
+		summarizeBy: none
+		sourceColumn: Adult_Child
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Age_Profile
+		dataType: string
+		isHidden
+		lineageTag: 10f6f30a-5955-4f31-bce1-94c119f059ed
+		summarizeBy: none
+		sourceColumn: Age_Profile
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Time_Bands
+		dataType: string
+		isHidden
+		lineageTag: 1081e6fd-c44c-4647-86f6-f7bd055b8bfe
+		summarizeBy: none
+		sourceColumn: Time_Bands
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Total
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d6c1b42e-db02-446d-96a7-91b3b05b860f
+		summarizeBy: sum
+		sourceColumn: Total
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Inpatient = m
+		mode: import
+		source =
+				let
+				    Source = Folder.Files("C:\Users\Chelsio Mavale\OneDrive\Desktop\Data Analyst\Patients\Data\Inpatient"),
+				    #"Filtered Hidden Files1" = Table.SelectRows(Source, each [Attributes]?[Hidden]? <> true),
+				    #"Invoke Custom Function1" = Table.AddColumn(#"Filtered Hidden Files1", "Transform File", each #"Transform File"([Content])),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Invoke Custom Function1", {"Name", "Source.Name"}),
+				    #"Removed Other Columns1" = Table.SelectColumns(#"Renamed Columns1", {"Source.Name", "Transform File"}),
+				    #"Expanded Table Column1" = Table.ExpandTableColumn(#"Removed Other Columns1", "Transform File", Table.ColumnNames(#"Transform File"(#"Sample File"))),
+				    #"Replaced Value" = Table.ReplaceValue(#"Expanded Table Column1","-","/",Replacer.ReplaceText,{"Archive_Date"}),
+				    #"Changed Type with Locale" = Table.TransformColumnTypes(#"Replaced Value", {{"Archive_Date", type date}}, "pt-PT"),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type with Locale",{""}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Removed Columns",{{"Total", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	changedProperty = IsHidden
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

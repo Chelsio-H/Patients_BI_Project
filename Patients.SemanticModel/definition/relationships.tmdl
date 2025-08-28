@@ -1,0 +1,19 @@
+relationship 05f20798-c74b-45b7-8097-6964dc7e0596
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Inpatient.Archive_Date
+	toColumn: LocalDateTable_088d3d0c-afce-4589-ab53-18d482ada578.Date
+
+relationship cdb533a1-57da-4400-abe3-97ae927d9b2f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: All_Data.Archive_Date
+	toColumn: LocalDateTable_b61340b0-06a0-43d0-a987-ea4e30c45b36.Date
+
+relationship 47b0134a-b765-4af8-adb3-2fe63df0121d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Outpatient.Archive_Date
+	toColumn: LocalDateTable_9f60f281-51db-4351-9956-453b96248fd2.Date
+
+relationship AutoDetected_b5e568d6-48e3-4cd9-b75a-f6bed3e4b899
+	fromColumn: All_Data.Specialty_Name
+	toColumn: Mapping_Specialty.Specialty
+

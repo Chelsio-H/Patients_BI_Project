@@ -1,0 +1,124 @@
+table All_Data
+	lineageTag: 39895ac7-37c2-4b3a-a40c-3e8c6b627258
+
+	measure 'Latest Month Wait List' = CALCULATE(SUM(All_Data[Total]),All_Data[Archive_Date] = MAX(All_Data[Archive_Date]))
+		formatString: 0
+		lineageTag: c3e44fb8-2e9d-4801-93ba-ef6e05e89553
+
+	measure 'PY Latest Month Wait List' = CALCULATE(SUM(All_Data[Total]),All_Data[Archive_Date] = EDATE(MAX(All_Data[Archive_Date]),-12)) + 0
+		formatString: 0
+		lineageTag: f1caec4d-a76c-46e8-b2a6-8d2457577ea0
+
+	measure 'Average Wait List' = AVERAGE(All_Data[Total])
+		lineageTag: c472e660-e6b0-40b6-b6af-9709f85953aa
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Median Wait List' = MEDIAN(All_Data[Total])
+		lineageTag: 09f8441e-c80c-4dfb-8cef-48f4e9dfee65
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg/Med Wait List' = SWITCH(VALUES('Calculation Method'[Calc Method]),"Average",[Average Wait List],"Median",[Median Wait List])
+		lineageTag: 2d747126-ed90-4840-a7df-3023aaa5f8d0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Source.Name'
+		dataType: string
+		lineageTag: 6d0da34b-7888-4393-b808-15b6f26e747e
+		summarizeBy: none
+		sourceColumn: Source.Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Archive_Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c639f310-3cba-440b-98ab-2bfbbe995423
+		summarizeBy: none
+		sourceColumn: Archive_Date
+
+		variation Variation
+			isDefault
+			relationship: cdb533a1-57da-4400-abe3-97ae927d9b2f
+			defaultHierarchy: LocalDateTable_b61340b0-06a0-43d0-a987-ea4e30c45b36.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Specialty_HIPE
+		dataType: string
+		lineageTag: bfbcea33-c2ba-45af-8af4-1127e28094c5
+		summarizeBy: none
+		sourceColumn: Specialty_HIPE
+
+		annotation SummarizationSetBy = Automatic
+
+	column Specialty_Name
+		dataType: string
+		lineageTag: 492286ee-6795-4659-b195-1bdddd88e87a
+		summarizeBy: none
+		sourceColumn: Specialty_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Case_Type
+		dataType: string
+		lineageTag: 83f60804-4e68-4caf-97f2-34759c7ca8ff
+		summarizeBy: none
+		sourceColumn: Case_Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Adult_Child
+		dataType: string
+		lineageTag: f1c33221-ceef-43b6-8219-64b840cfbb87
+		summarizeBy: none
+		sourceColumn: Adult_Child
+
+		annotation SummarizationSetBy = Automatic
+
+	column Age_Profile
+		dataType: string
+		lineageTag: 484f0d5c-00eb-481a-b61a-23061cb0b5d1
+		summarizeBy: none
+		sourceColumn: Age_Profile
+
+		annotation SummarizationSetBy = Automatic
+
+	column Time_Bands
+		dataType: string
+		lineageTag: f5965b57-55e6-4a50-a5da-20ec99ff2045
+		summarizeBy: none
+		sourceColumn: Time_Bands
+
+		annotation SummarizationSetBy = Automatic
+
+	column Total
+		dataType: int64
+		formatString: 0
+		lineageTag: 9e2b9fb9-6676-4bfa-ae63-195a25967c10
+		summarizeBy: sum
+		sourceColumn: Total
+
+		annotation SummarizationSetBy = Automatic
+
+	partition All_Data = m
+		mode: import
+		source =
+				let
+				    Source = Table.Combine({Inpatient, Outpatient}),
+				    #"Removed Columns" = Table.RemoveColumns(Source,{"Speciality_Name"}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Removed Columns","18 Months +","18+ Months",Replacer.ReplaceText,{"Time_Bands"}),
+				    #"Trimmed Text" = Table.TransformColumns(#"Replaced Value",{{"Time_Bands", Text.Trim, type text}}),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Trimmed Text","","No Input",Replacer.ReplaceValue,{"Age_Profile", "Time_Bands"}),
+				    #"Replaced Value2" = Table.ReplaceValue(#"Replaced Value1",null,"Others",Replacer.ReplaceValue,{"Specialty_Name"})
+				in
+				    #"Replaced Value2"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,24 @@
+table 'Calculation Method'
+	lineageTag: 82fd63aa-b025-470e-9a38-2461906d3d64
+
+	column 'Calc Method'
+		dataType: string
+		lineageTag: 801839e3-3513-40ca-ac8b-131581de10f1
+		summarizeBy: none
+		sourceColumn: Calc Method
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Calculation Method' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i45WcixLLUpMT1WK1YlW8k1NyUzMU4qNBQA=", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Calc Method" = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Calc Method", type text}})
+				in
+				    #"Changed Type"
+
+	changedProperty = Name
+
+	annotation PBI_ResultType = Table
+

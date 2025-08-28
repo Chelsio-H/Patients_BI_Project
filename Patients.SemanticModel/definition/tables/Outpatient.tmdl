@@ -1,0 +1,136 @@
+table Outpatient
+	isHidden
+	lineageTag: de43cf75-fbce-4cc1-8d6b-d9a46d3cf228
+
+	column 'Source.Name'
+		dataType: string
+		isHidden
+		lineageTag: c82f855f-e740-49da-8e28-c1dcee87efae
+		summarizeBy: none
+		sourceColumn: Source.Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Archive_Date
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: bfd67e8f-3572-4834-9632-8195b0023f5e
+		summarizeBy: none
+		sourceColumn: Archive_Date
+
+		variation Variation
+			isDefault
+			relationship: 47b0134a-b765-4af8-adb3-2fe63df0121d
+			defaultHierarchy: LocalDateTable_9f60f281-51db-4351-9956-453b96248fd2.'Date Hierarchy'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Specialty_HIPE
+		dataType: string
+		isHidden
+		lineageTag: 50f83f6a-90d7-405a-a10d-1e2a6215d440
+		summarizeBy: none
+		sourceColumn: Specialty_HIPE
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Speciality_Name
+		dataType: string
+		isHidden
+		lineageTag: 22fb4ef3-b051-424d-889b-9de24c498d17
+		summarizeBy: none
+		sourceColumn: Speciality_Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Adult_Child
+		dataType: string
+		isHidden
+		lineageTag: e5d27eae-fdfb-46b6-911e-e9937ad6e35f
+		summarizeBy: none
+		sourceColumn: Adult_Child
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Age_Profile
+		dataType: string
+		isHidden
+		lineageTag: 851f8a8b-43d8-4d3f-b84a-e69f0e847f8c
+		summarizeBy: none
+		sourceColumn: Age_Profile
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Time_Bands
+		dataType: string
+		isHidden
+		lineageTag: 775f4d93-2144-42e1-b414-170745e8e92c
+		summarizeBy: none
+		sourceColumn: Time_Bands
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Total
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 53e21c65-b14e-4419-976f-78938e7cdcb4
+		summarizeBy: sum
+		sourceColumn: Total
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Case_Type
+		dataType: string
+		isHidden
+		lineageTag: cb8a7f2c-d28d-4f2e-81ce-ac1bfaab09a2
+		summarizeBy: none
+		sourceColumn: Case_Type
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Outpatient = m
+		mode: import
+		source =
+				let
+				    Source = Folder.Files("C:\Users\Chelsio Mavale\OneDrive\Desktop\Data Analyst\Patients\Data\Outpatient"),
+				    #"Filtered Hidden Files1" = Table.SelectRows(Source, each [Attributes]?[Hidden]? <> true),
+				    #"Invoke Custom Function1" = Table.AddColumn(#"Filtered Hidden Files1", "Transform File (2)", each #"Transform File (2)"([Content])),
+				    #"Renamed Columns1" = Table.RenameColumns(#"Invoke Custom Function1", {"Name", "Source.Name"}),
+				    #"Removed Other Columns1" = Table.SelectColumns(#"Renamed Columns1", {"Source.Name", "Transform File (2)"}),
+				    #"Expanded Table Column1" = Table.ExpandTableColumn(#"Removed Other Columns1", "Transform File (2)", Table.ColumnNames(#"Transform File (2)"(#"Sample File (2)"))),
+				    #"Changed Type with Locale" = Table.TransformColumnTypes(#"Expanded Table Column1", {{"Archive_Date", type date}}, "pt-PT"),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type with Locale",{{"Speciality", "Speciality_Name"}}),
+				    #"Added Custom" = Table.AddColumn(#"Renamed Columns", "Case_Type", each "Outpatient"),
+				    #"Reordered Columns" = Table.ReorderColumns(#"Added Custom",{"Source.Name", "Archive_Date", "Specialty_HIPE", "Speciality_Name", "Case_Type", "Adult_Child", "Age_Profile", "Time_Bands", "Total"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Reordered Columns",{{"Total", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	changedProperty = IsHidden
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

@@ -1,0 +1,86 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 0,
+            "y": 0
+          },
+          "nodeIndex": "Inpatient",
+          "nodeLineageTag": "73a8eef3-2450-4c9a-9f3f-186d1701be4c",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 284,
+            "y": 14
+          },
+          "nodeIndex": "Outpatient",
+          "nodeLineageTag": "de43cf75-fbce-4cc1-8d6b-d9a46d3cf228",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 605.85711171896037,
+            "y": 71.2604455886314
+          },
+          "nodeIndex": "All_Data",
+          "nodeLineageTag": "39895ac7-37c2-4b3a-a40c-3e8c6b627258",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1003.4284468758416,
+            "y": 210.70577978010496
+          },
+          "nodeIndex": "Mapping_Specialty",
+          "nodeLineageTag": "b2b5e994-49dd-4987-a7ec-d502715a6273",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1287.4284468758415,
+            "y": 133.6302227943157
+          },
+          "nodeIndex": "Calculation Method",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 56.447393005377819,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}
